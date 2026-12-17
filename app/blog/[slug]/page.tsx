@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BookingButton from "@/components/BookingButton";
 import { blogPosts } from "@/lib/data";
+import { calendlyServiceUrls } from "@/lib/service-booking";
 import { site } from "@/lib/site";
 
 type BlogPostPageProps = {
@@ -49,6 +50,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) {
     notFound();
   }
+
+  const isBrowAftercare = slug === "brow-lamination-aftercare";
 
   return (
     <>
@@ -120,7 +123,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <BookingButton label="shop products" href="/shop" />
             <BookingButton
-              label="book appointment"
+              label={isBrowAftercare ? "book a brow refresh" : "book appointment"}
+              href={isBrowAftercare ? calendlyServiceUrls.browWaxLamiTint : undefined}
               variant="secondary"
               trackingId="blog_post_book_cta"
             />
